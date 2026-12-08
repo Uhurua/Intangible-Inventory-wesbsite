@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intangible Inventory</title>
+<meta name="description" content="Intangible Inventory: a dated list of the things you can't hold. Cell phone, file cabinet, memory card.">
+<style>
+  :root { --bg: #dddddd; --fg: #000000; --muted: #8a8a8a; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Times New Roman", Times, Georgia, serif;
+    font-size: 20px;
+    line-height: 1.4;
+  }
+  .wrap {
+    max-width: 900px;
+    padding-block: 40px 80px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  .wordmark { font-size: 20px; margin: 0 0 120px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  li {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    column-gap: 40px;
+    align-items: baseline;
+    padding-block: 14px;
+  }
+  .date {
+    font-family: Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .item { min-width: 0; }
+  @media (max-width: 560px) {
+    li { grid-template-columns: 1fr; row-gap: 4px; }
+    .wordmark { margin-bottom: 60px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="wordmark">Intangible Inventory</p>
+  <ol>
+    <li><span class="date">26-12-07</span><span class="item">Cell phone.</span></li>
+    <li><span class="date">26-11-30</span><span class="item">File cabinet.</span></li>
+    <li><span class="date">26-11-18</span><span class="item">Memory card.</span></li>
+    <li><span class="date">26-11-02</span><span class="item">Junk drawer.</span></li>
+    <li><span class="date">26-10-21</span><span class="item">Subconscious.</span></li>
+    <li><span class="date">26-10-09</span><span class="item">Glove box.</span></li>
+    <li><span class="date">26-09-26</span><span class="item">Voicemail inbox.</span></li>
+  </ol>
+</main>
+</body>
+</html>
