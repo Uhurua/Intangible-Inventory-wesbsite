@@ -2,69 +2,241 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Intangible Inventory</title>
-<meta name="description" content="Intangible Inventory: a dated list of the things you can't hold. Cell phone, file cabinet, memory card.">
+<link rel="icon" href="img/logo.png" type="image/png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap">
+<meta name="claude:search" content="Two static design mockups for the Intangible Inventory website: a main page with a rotating tagline, a logo placeholder top right, an empty project directory with industry filter, and a shop page with the bandanna, cap and tee. Grey and black brand style and a bright ivory style.">
 <style>
-  :root { --bg: #dddddd; --fg: #000000; --muted: #8a8a8a; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-    font-family: "Times New Roman", Times, Georgia, serif;
-    font-size: 20px;
-    line-height: 1.4;
+  body { margin:0; background:#f4f4f4; color:#111; }
+  .intro { padding:16px; font-family:Helvetica, Arial, sans-serif; font-size:13px; color:#555; border-bottom:1px solid #ccc; }
+  .view { display:none; min-height:100vh; padding:24px max(18px, env(safe-area-inset-left,0px)) 64px max(18px, env(safe-area-inset-left,0px)); padding-right:max(18px, env(safe-area-inset-right,0px)); box-sizing:border-box; }
+  .view.on { display:block; }
+  .header { display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; font-family:Helvetica, Arial, sans-serif; font-size:13px; margin-bottom:8px; }
+  .nav { display:flex; gap:18px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+  .nav a { color:inherit; text-decoration:none; display:flex; align-items:center; gap:6px; }
+  .nav a { opacity:.75; }
+  .nav a:hover { opacity:1; }
+  .nav svg { width:14px; height:14px; }
+  .logo { width:120px; height:48px; border:1px dashed currentColor; display:flex; align-items:center; justify-content:center; font-family:Helvetica, Arial, sans-serif; font-size:11px; letter-spacing:.06em; opacity:.7; box-sizing:border-box; }
+  .hero { margin:6px 0 0; text-align:center; font-family:"IBM Plex Mono", ui-monospace, Menlo, monospace; font-size:clamp(12px, 1.2vw, 15px); font-weight:500; letter-spacing:.06em; text-transform:uppercase; }
+  .hero { transition:opacity .4s ease; }
+  .hero.fade { opacity:0; }
+  .dir { margin-top:24vh; margin-left:45%; width:55%; box-sizing:border-box; padding-left:0; font-family:"IBM Plex Mono", ui-monospace, Menlo, monospace; }
+  .sub { font-family:Helvetica, Arial, sans-serif; font-size:13px; letter-spacing:.06em; text-transform:uppercase; opacity:.7; margin-bottom:26px; }
+  .tools { display:flex; gap:12px; flex-wrap:wrap; align-items:center; font-family:Helvetica, Arial, sans-serif; font-size:13px; margin-bottom:12px; }
+  .tools select, .tools button { font:inherit; padding:6px 10px; background:none; color:inherit; border:1px solid currentColor; }
+  .head, .row { display:grid; grid-template-columns: 1fr 1fr auto; gap:24px; align-items:center; }
+  .head { display:none; }
+  .row { padding:3px 8px; margin-left:-8px; font-size:clamp(14px, 1.5vw, 19px); line-height:1.6; letter-spacing:.01em; text-transform:uppercase; cursor:pointer; }
+  .row:hover { background:#fff; color:#000; }
+  .row .ind { font-size:clamp(12px, 1.6vw, 16px); opacity:.75; }
+  .row .yr { text-align:right; opacity:.75; }
+  /* floating hover preview (one shared element) */
+  .float { position:fixed; left:0; top:0; width:260px; height:180px; pointer-events:none; opacity:0; transition:opacity .25s; z-index:50; font-family:Helvetica, Arial, sans-serif; font-size:12px; display:flex; align-items:flex-end; padding:8px; box-sizing:border-box; }
+  .float.on { opacity:1; }
+  @media (max-width:640px) {
+    .float { display:none; }
+    .head, .row { grid-template-columns: 1.4fr 1fr auto; gap:12px; }
+    .dir { width:100%; margin-left:0; padding-left:0; }
+    .hero { font-size:12px; }
   }
-  .wrap {
-    max-width: 900px;
-    padding-block: 40px 80px;
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-  }
-  .wordmark { display: block; width: min(420px, 100%); height: auto; margin: 0 0 120px; }
-  ol { list-style: none; margin: 0; padding: 0; }
-  li {
-    display: grid;
-    grid-template-columns: 160px 1fr;
-    column-gap: 40px;
-    align-items: baseline;
-    padding-block: 14px;
-  }
-  .date {
-    font-family: Helvetica, Arial, sans-serif;
-    font-size: 15px;
-    color: var(--muted);
-  }
-  .item { min-width: 0; }
-  .about { margin-top: 120px; max-width: 560px; }
-  .about .label { font-family: Helvetica, Arial, sans-serif; font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: normal; margin: 0 0 12px; }
-  .about p { margin: 0 0 40px; }
-  .about a { color: var(--fg); }
-  @media (max-width: 560px) {
-    li { grid-template-columns: 1fr; row-gap: 4px; }
-    .wordmark { margin-bottom: 60px; }
-  }
+  .shopgrid { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px,1fr)); gap:24px; margin-top:20px; }
+  .card { padding:14px; font-family:Helvetica, Arial, sans-serif; }
+  .pics { display:grid; grid-template-columns:1fr; gap:8px; margin-bottom:12px; }
+  .pics.two { grid-template-columns:1fr 1fr; }
+  .pic { aspect-ratio:1 / 1; display:flex; align-items:center; justify-content:center; overflow:hidden; background:#f3f2ee; }
+  .pic img { max-width:100%; max-height:100%; object-fit:contain; display:block; }
+  .card .name { font-size:17px; margin-bottom:4px; }
+  .card .price { font-size:15px; margin:6px 0 2px; }
+  .card .buy { display:flex; align-items:center; justify-content:space-between; font-family:"IBM Plex Mono", ui-monospace, Menlo, monospace; font-size:13px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; padding:14px 16px; background:#111; color:#fff; border:1px solid #111; text-decoration:none; margin-top:14px; box-sizing:border-box; transition:background .2s, color .2s; }
+  .card .buy:hover { background:#fff; color:#000; }
+  .card .buy { cursor:default; }
+  .small { font-family:Helvetica, Arial, sans-serif; font-size:13px; opacity:.75; }
+  .back { font-family:Helvetica, Arial, sans-serif; font-size:13px; color:inherit; text-decoration:none; }
+  .shoptitle { font-size:clamp(40px,8vw,88px); line-height:1; margin:24px 0 8px; font-family:"Times New Roman", Times, serif; }
+  /* Option A: grey and black brand */
+  .a { background:#dddddd; color:#000; }
+  .a .shoptitle { font-family:"Times New Roman", Times, serif; }
+  .a .float { background:#bdbdbd; color:#000; }
+  .a .pic { background:#dddddd; }
+  /* Option B: bright ivory */
+  .b { background:#e9e8e4; color:#111; }
+  .b .shoptitle { font-family:Helvetica, Arial, sans-serif; font-weight:700; }
+  .b .float { background:#c9d1bd; color:#222; }
+  .b .pic { background:#e9e8e4; }
+  /* About page */
+  .about-wrap { margin-top:24vh; margin-left:45%; width:55%; box-sizing:border-box; padding-right:24px; }
+  .about-wrap h2 { font-family:"IBM Plex Mono", ui-monospace, Menlo, monospace; font-size:13px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; margin:28px 0 8px; }
+  .about-wrap p { font-family:Helvetica, Arial, sans-serif; font-size:17px; line-height:1.5; margin:0; max-width:520px; }
+  @media (max-width:640px) { .about-wrap { width:100%; margin-left:0; margin-top:12vh; padding-right:0; } }
+  .a .about-wrap h2 { border-bottom:1px solid #000; }
+  .b .about-wrap h2 { border-bottom:1px solid #111; }
+  /* Archives page: plain white */
+  #archives, #archives { background:#ffffff; color:#111; }
+  #archives .pic, #archives .pic { background:#ffffff; }
+  .founded { position:fixed; left:max(18px, env(safe-area-inset-left,0px)); bottom:16px; font-family:"IBM Plex Mono", ui-monospace, Menlo, monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; opacity:.7; }
+  img.logo { width:auto; height:44px; border:0; opacity:1; display:block; }
 </style>
 </head>
 <body>
-<main class="wrap">
-  <img class="wordmark" src="logo-black.png" alt="Intangible Inventory">
-  <ol>
-    <li><span class="date">26-12-07</span><span class="item">Cell phone.</span></li>
-    <li><span class="date">26-11-30</span><span class="item">File cabinet.</span></li>
-    <li><span class="date">26-11-18</span><span class="item">Memory card.</span></li>
-    <li><span class="date">26-11-02</span><span class="item">Junk drawer.</span></li>
-    <li><span class="date">26-10-21</span><span class="item">Subconscious.</span></li>
-    <li><span class="date">26-10-09</span><span class="item">Glove box.</span></li>
-    <li><span class="date">26-09-26</span><span class="item">Voicemail inbox.</span></li>
-  </ol>
-  <section class="about">
-    <h2 class="label">About</h2>
+<!-- MAIN -->
+<section class="view a" id="home">
+  <header class="header">
+    <img class="logo" src="img/logo.png" alt="Intangible Inventory logo">
+    <nav class="nav">
+      <a href="#about" title="About" aria-label="About"><svg width="14" height="14"><polygon points="7,1.5 12.5,12.5 1.5,12.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <a href="#join" title="Join" aria-label="Join"><svg width="14" height="14" viewBox="0 0 14 14"><line x1="7" y1="1" x2="7" y2="13" stroke="currentColor" stroke-width="1.2"/><line x1="1" y1="7" x2="13" y2="7" stroke="currentColor" stroke-width="1.2"/></svg></a>
+      <a href="#archives" class="shop" title="Archives" aria-label="Archives"><svg width="12" height="16" viewBox="0 0 12 16"><circle cx="6" cy="3" r="2.3" fill="none" stroke="currentColor" stroke-width="1.4"/><line x1="6" y1="5.3" x2="6" y2="10" stroke="currentColor" stroke-width="1.4"/><line x1="1" y1="7" x2="11" y2="7" stroke="currentColor" stroke-width="1.4"/><line x1="6" y1="10" x2="2" y2="15" stroke="currentColor" stroke-width="1.4"/><line x1="6" y1="10" x2="10" y2="15" stroke="currentColor" stroke-width="1.4"/></svg></a>
+    </nav>
+  </header>
+
+  <h1 class="hero">Intangible Inventory.</h1>
+
+  <div class="dir">
+    <div class="sub">Creative work</div>
+    <div class="tools">
+      <label>Industry
+        <select class="filter">
+          <option value="all">All</option><option>Software</option><option>Business</option><option>Healthcare</option><option>Wellness</option><option>Music</option><option>Music Instruments</option><option>Tattoo</option><option>Food &amp; Drink</option>
+        </select>
+      </label>
+      <button class="sort" type="button">Sort by year</button>
+    </div>
+    <div class="head"><span>Project</span><span>Industry</span><span style="text-align:right">Year</span></div>
+    <div class="list"></div>
+  </div>
+  <div class="founded">Founded in 2020</div>
+</section>
+
+<!-- SHOP -->
+<section class="view a" id="archives">
+  <header class="header">
+    <img class="logo" src="img/logo.png" alt="Intangible Inventory logo">
+    <a href="#home" class="back">← Back to main page</a>
+  </header>
+  <h1 class="shoptitle">ARCHIVES</h1>
+  <p class="small">To purchase, DM <a href="https://www.instagram.com/intangibleinventory/" target="_blank" rel="noopener" style="color:inherit">Intangible Inventory</a> on Instagram.</p>
+  <div class="shopgrid">
+    <div class="card">
+      <div class="pics"><div class="pic"><img src="img/bandanna-green.jpg" alt="Intangible Inventory bandanna, black with green pattern"></div><div class="pic"><img src="img/bandanna-white.jpg" alt="Intangible Inventory bandanna, white with black pattern"></div></div>
+      <div class="name">Intangible Inventory Bandanna</div>
+      <div class="small">Two colorways</div>
+      <div class="price">$30</div>
+    </div>
+    <div class="card">
+      <div class="pics two"><div class="pic"><img src="img/cap.jpg" alt="002 unstructured cap, black with white I logo"></div><div class="pic"><img src="img/cap-side.jpg" alt="002 unstructured cap, side view"></div></div>
+      <div class="name">002 Unstructured Cap</div>
+      <div class="small">One size fits all</div>
+      <div class="price">$40</div>
+    </div>
+    <div class="card">
+      <div class="pics two"><div class="pic"><img src="img/tee-front.jpg" alt="The Primary T-shirt, front"></div><div class="pic"><img src="img/tee-back.jpg" alt="The Primary T-shirt, back"></div></div>
+      <div class="name">The Primary T-Shirt</div>
+      <div class="small">Heavy cotton, oversized fit. Sizes M to L</div>
+      <div class="price">$45</div>
+    </div>
+  </div>
+</section>
+
+<!-- A: ABOUT -->
+<section class="view a" id="about">
+  <header class="header">
+    <img class="logo" src="img/logo.png" alt="Intangible Inventory logo">
+    <a href="#home" class="back">← Back to main page</a>
+  </header>
+  <div class="about-wrap">
+    <h2>About</h2>
     <p>We're here to find unconventional innovations in the landscape of humanity. We look at what the world has already been handed as a concept, then challenge that concept with an unconventional quality. We call this Researched Reinvention: every change we make is backed by research, and every reinvention has to open a new human experience for the people who meet it. Life should be shared with an array of perspectives, and every creator we bring in adds one.</p>
-    <h2 class="label">Join</h2>
+  </div>
+</section>
+
+<!-- A: JOIN -->
+<section class="view a" id="join">
+  <header class="header">
+    <a href="#home" class="back">← Back to main page</a>
+  </header>
+  <div class="about-wrap">
+    <h2>Join</h2>
     <p>Intangible Inventory develops research-backed ideas that challenge how things are done and improve the experience of the people who use them. We work with creators from architecture to app-building. Send us your concept, the research behind it, and your work. If we select it, we develop it with you and take it to companies that want to build something new. Creators are paid under terms agreed in writing before anything is shared. Submitting doesn't guarantee selection or payment.</p>
-    <p><a href="mailto:IntangibleInventory@gmail.com">IntangibleInventory@gmail.com</a></p>
-  </section>
-</main>
+    <p style="margin-top:12px">IntangibleInventory@gmail.com</p>
+  </div>
+</section>
+
+<div class="float" id="float">Media preview</div>
+
+<script>
+  // Rotating tagline: Intangible Inventory, then Reinvent-Reinvention, then the last line, every 10 seconds.
+  const phrases = ['Intangible Inventory.', 'Reinvent-Reinvention.', 'What you can not see is here.'];
+  let p = 0;
+  const heroes = document.querySelectorAll('.hero');
+  heroes.forEach(h => h.textContent = phrases[p]);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => {
+      heroes.forEach(h => h.classList.add('fade'));
+      setTimeout(() => {
+        p = (p + 1) % phrases.length;
+        heroes.forEach(h => { h.textContent = phrases[p]; h.classList.remove('fade'); });
+      }, 400);
+    }, 10000);
+  }
+
+  // Routing: show the view named in the hash, default to the main page.
+  function show() {
+    const id = location.hash.slice(1) || 'home';
+    const target = document.getElementById(id);
+    const views = document.querySelectorAll('.view');
+    if (!target) { views.forEach((v, i) => v.classList.toggle('on', i === 0)); return; }
+    views.forEach(v => v.classList.toggle('on', v === target));
+    window.scrollTo(0, 0);
+  }
+  addEventListener('hashchange', show);
+  show();
+
+  // Floating preview that follows the cursor (desktop only; hidden on small screens via CSS).
+  const float = document.getElementById('float');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.row').forEach(row => {
+    row.addEventListener('mouseenter', () => {
+      const name = row.querySelector('span').textContent;
+      float.textContent = name + ' · media preview (placeholder)';
+      float.classList.add('on');
+    });
+    row.addEventListener('mousemove', e => {
+      if (reduce) return;
+      float.style.transform = 'translate(' + (e.clientX + 18) + 'px,' + (e.clientY + 18) + 'px)';
+    });
+    row.addEventListener('mouseleave', () => float.classList.remove('on'));
+  });
+
+  // Add the new industries to every industry filter.
+  const newIndustries = ['Furniture', 'Architecture', 'Interior Design'];
+  document.querySelectorAll('.filter').forEach(s => newIndustries.forEach(v => {
+    const o = document.createElement('option');
+    o.textContent = v;
+    s.appendChild(o);
+  }));
+
+  // Industry filter and year sort, applied within each view's list.
+  document.querySelectorAll('.view').forEach(view => {
+    const list = view.querySelector('.list');
+    const select = view.querySelector('.filter');
+    const sortBtn = view.querySelector('.sort');
+    if (!list || !select || !sortBtn) return;
+    let desc = true;
+    select.addEventListener('change', () => {
+      list.querySelectorAll('.row').forEach(r => {
+        r.style.display = (select.value === 'all' || r.dataset.ind === select.value) ? '' : 'none';
+      });
+    });
+    sortBtn.addEventListener('click', () => {
+      const rows = Array.from(list.querySelectorAll('.row'));
+      rows.sort((a, b) => desc ? b.dataset.year - a.dataset.year : a.dataset.year - b.dataset.year);
+      rows.forEach(r => list.appendChild(r));
+      desc = !desc;
+      sortBtn.textContent = desc ? 'Sort by year (newest)' : 'Sort by year (oldest)';
+    });
+  });
+</script>
 </body>
 </html>
