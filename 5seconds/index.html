@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Give Us 5 Seconds | Intangible Inventory</title>
-<meta name="description" content="Independent artists: send one song to be considered for an upcoming creative film about music discovery. Plus the Independent Artist Spotlight, an ongoing feature.">
+<meta name="description" content="Independent artists: send one song to be considered for an upcoming creative film about music discovery.">
 <meta property="og:title" content="GIVE US 5 SECONDS.">
-<meta property="og:description" content="Independent artists, we want to hear you. Send one song, or be part of the Independent Artist Spotlight.">
+<meta property="og:description" content="Independent artists, we want to hear you. Send one song.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://intangibleinventory.com/5seconds/">
 <meta property="og:image" content="https://intangibleinventory.com/5seconds/share.jpg">
@@ -75,18 +75,12 @@ footer{border-top:1.5px solid #0a0a0a;padding-top:20px;padding-bottom:36px;font-
 <div><h2>What to send</h2><ol><li>Artist or group name</li><li>Contact email</li><li>City and location</li><li>Genre or style</li><li>Song title. One song, please</li><li>A streaming or private listening link</li><li>A few lines about you and your music</li><li>Social media or website, if you have one</li><li>Confirmation that you own the music or are authorized to submit it</li></ol></div>
 <div><h2>Your music stays yours</h2><p>Sending a song lets us listen to it and consider it. Nothing more. It doesn't transfer ownership or give us permission to use it.</p><p>If we want to use your music, we'll contact you first and ask for separate written permission that says exactly how.</p><p>We can't promise that any song will be selected.</p><p>Please send a link and not a large audio file. We'll never ask for passwords or account access.</p></div>
 </section>
-<section class="info pad two" id="spotlight" style="border-top:1.5px solid #0a0a0a">
-<div><h2>Independent Artist Spotlight</h2><p class="lead">An ongoing feature on independent artists: who they are, where they're from and the music they make.</p><p>It grows as more artists take part. Each profile has a photo the artist has approved, a short introduction and a link to their music.</p><p>The Spotlight is separate from the film. You can take part in either one.</p><a class="btn" data-spot href="mailto:intangibleinventory@gmail.com">Email for the Spotlight</a></div>
-<div><h2>What to send for the Spotlight</h2><ol><li>Artist name</li><li>City or hometown</li><li>Music genre or style</li><li>A short introduction to you and your music, 2 to 4 sentences</li><li>A clear photo of yourself that you approve for your website feature</li><li>A link to your music</li><li>Instagram or other artist links, if you'd like them included</li></ol></div>
-</section>
 </main>
 <footer class="pad">Presented by <a href="../">Intangible Inventory</a>.</footer>
 <script>
 const body=['Artist or group name:','Contact email:','City and location:','Genre or style:','Song title:','Streaming or private link:','A few lines about me and my music:','Social media or website (if any):','','I confirm that I own this music or am authorized to submit it for consideration: (type YES)'].join('\r\n');
 const href='mailto:intangibleinventory@gmail.com?subject='+encodeURIComponent('GIVE US 5 SECONDS \u2014 ARTIST SUBMISSION')+'&body='+encodeURIComponent(body);
 document.querySelectorAll('[data-mail]').forEach(a=>a.href=href);
-const spot=['Artist name:','City or hometown:','Music genre or style:','Short introduction (2 to 4 sentences):','Link to my music:','Instagram or other links (optional):','','My photo is attached, and I approve it for my website feature: (type YES)'].join('\r\n');
-document.querySelector('[data-spot]').href='mailto:intangibleinventory@gmail.com?subject='+encodeURIComponent('INDEPENDENT ARTIST SPOTLIGHT')+'&body='+encodeURIComponent(spot);
 </script>
 </body>
 </html>
