@@ -29,6 +29,7 @@
   .head, .row { display:grid; grid-template-columns: 1fr 1fr auto; gap:24px; align-items:center; }
   .head { display:none; }
   .row { padding:3px 8px; margin-left:-8px; font-size:clamp(14px, 1.5vw, 19px); line-height:1.6; letter-spacing:.01em; text-transform:uppercase; cursor:pointer; }
+  a.row { color:inherit; text-decoration:none; }
   .row:hover { background:#fff; color:#000; }
   .row .ind { font-size:clamp(12px, 1.6vw, 16px); opacity:.75; }
   .row .yr { text-align:right; opacity:.75; }
@@ -104,7 +105,9 @@
       <button class="sort" type="button">Sort by year</button>
     </div>
     <div class="head"><span>Project</span><span>Industry</span><span style="text-align:right">Year</span></div>
-    <div class="list"></div>
+    <div class="list">
+      <a class="row" href="5seconds/" data-ind="Music" data-year="2026" data-preview="5seconds/portrait.jpg"><span>Give Us 5 Seconds</span><span class="ind">Music</span><span class="yr">2026</span></a>
+    </div>
   </div>
   <div class="founded">Founded in 2020</div>
 </section>
@@ -199,7 +202,8 @@
   document.querySelectorAll('.row').forEach(row => {
     row.addEventListener('mouseenter', () => {
       const name = row.querySelector('span').textContent;
-      float.textContent = name + ' · media preview (placeholder)';
+      float.textContent = row.dataset.preview ? '' : name + ' · media preview (placeholder)';
+      float.style.background = row.dataset.preview ? 'url(' + row.dataset.preview + ') 72% 50% / cover' : '';
       float.classList.add('on');
     });
     row.addEventListener('mousemove', e => {

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Give Us 5 Seconds | Intangible Inventory</title>
+<meta name="description" content="Independent artists: send one song to be considered for an upcoming creative film about music discovery. Plus the Independent Artist Spotlight, an ongoing feature.">
+<meta property="og:title" content="GIVE US 5 SECONDS.">
+<meta property="og:description" content="Independent artists, we want to hear you. Send one song, or be part of the Independent Artist Spotlight.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://intangibleinventory.com/5seconds/">
+<meta property="og:image" content="https://intangibleinventory.com/5seconds/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/logo.png" type="image/png">
+<style>
+@font-face{font-family:"Archivo Black";src:url(archivo-black.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"IBM Plex Mono";font-weight:600;src:url(plex-mono-600.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#ddd;color:#0a0a0a;font:18px/1.5 Helvetica,Arial,sans-serif}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid #0a0a0a;outline-offset:3px}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-weight:600}
+.pad{padding-left:max(20px,4vw);padding-right:max(20px,4vw)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:20px;font-size:14px}
+header img{width:150px;height:auto;display:block}
+.strip{position:relative;height:min(50vw,760px);background:#0a0a0a;overflow:hidden}
+.strip img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;display:block}
+.strip i{position:absolute;top:0;bottom:0;width:20.1%;background:#080808}
+.strip i:nth-of-type(1){left:0;opacity:.9}.strip i:nth-of-type(2){left:20%;opacity:.7}.strip i:nth-of-type(3){left:40%;opacity:.42}.strip i:nth-of-type(4){left:60%;opacity:.08}.strip i:nth-of-type(5){left:80%;opacity:0}
+.count{display:grid;grid-template-columns:repeat(5,1fr);font-size:15px;line-height:30px;text-align:right}
+.count span{padding-right:10px}.count span:last-child{background:#ffd400}
+@media (prefers-reduced-motion:no-preference){.strip i{animation:expose .5s ease-out backwards}
+.strip i:nth-of-type(1){animation-delay:.6s}.strip i:nth-of-type(2){animation-delay:1.6s}.strip i:nth-of-type(3){animation-delay:2.6s}.strip i:nth-of-type(4){animation-delay:3.6s}.strip i:nth-of-type(5){animation-delay:4.6s}
+@keyframes expose{from{opacity:1}}}
+h1,h2{font-family:"Archivo Black",Helvetica,sans-serif;font-weight:400;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,13.2vw,196px);line-height:.88;letter-spacing:-.055em;margin:22px 0 28px -.03em}
+h2{font-size:clamp(24px,3vw,36px);line-height:1.08;letter-spacing:-.03em;margin-bottom:16px}
+p{margin:0 0 14px;max-width:34em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 6vw;padding-bottom:48px}
+.lead{font-size:clamp(20px,2vw,25px);line-height:1.4}
+.send{background:#0a0a0a;color:#fff;padding-top:40px;padding-bottom:44px}
+.send .mail{display:block;font-size:clamp(17px,4.6vw,58px);letter-spacing:-.02em;text-decoration:none;margin:2px 0 22px}
+.btn{display:inline-block;background:#ffd400;color:#0a0a0a;font:600 17px/1 "IBM Plex Mono",ui-monospace,monospace;padding:19px 24px;text-decoration:none;border:0}
+.btn:hover{background:#fff}
+.send small{display:block;margin-top:16px;font-size:15px;color:#cfcfcf;max-width:38em}
+ol{list-style:none;margin:0;padding:0;counter-reset:n}
+ol li{counter-increment:n;border-top:1.5px solid #0a0a0a;padding:11px 0 11px 46px;position:relative}
+ol li:before{content:counter(n);position:absolute;left:0;font-family:"IBM Plex Mono",monospace;font-weight:600}
+.info{padding-top:52px}
+footer{border-top:1.5px solid #0a0a0a;padding-top:20px;padding-bottom:36px;font-size:15px}
+@media (max-width:720px){.two{grid-template-columns:1fr}.strip{height:66vw}}
+</style>
+</head>
+<body>
+<header class="pad"><a href="../"><img src="logo.png" alt="Intangible Inventory Music, back to the main site" width="1000" height="269"></a><span class="mono">INDEPENDENT ARTISTS</span></header>
+<main>
+<div class="strip"><img src="portrait.jpg" alt="Black and white portrait of the founder of Intangible Inventory in a cap and a T-shirt with Intangible Inventory in yellow"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="count mono" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5 SEC</span></div>
+<div class="pad">
+<h1>GIVE US<br>5 SECONDS.</h1>
+<div class="two">
+<div><h2>Independent artists. Your music deserves to be heard.</h2></div>
+<div><p class="lead">We're looking for independent artists to be considered for an upcoming creative film about music discovery.</p><p>Unsigned, underground, just starting or years in. We're listening to the song, not counting your followers.</p></div>
+</div>
+</div>
+<section class="send pad" id="send">
+<div>
+<div class="mono">SUBMIT YOUR MUSIC</div>
+<a class="mail mono" data-mail href="mailto:intangibleinventory@gmail.com">intangibleinventory@gmail.com</a>
+<a class="btn" data-mail href="mailto:intangibleinventory@gmail.com">Start your email</a>
+<small>The button opens your email app with everything we need already listed. If it doesn't open, write to the address above.</small>
+</div>
+</section>
+<section class="info pad two">
+<div><h2>What to send</h2><ol><li>Artist or group name</li><li>Contact email</li><li>City and location</li><li>Genre or style</li><li>Song title. One song, please</li><li>A streaming or private listening link</li><li>A few lines about you and your music</li><li>Social media or website, if you have one</li><li>Confirmation that you own the music or are authorized to submit it</li></ol></div>
+<div><h2>Your music stays yours</h2><p>Sending a song lets us listen to it and consider it. Nothing more. It doesn't transfer ownership or give us permission to use it.</p><p>If we want to use your music, we'll contact you first and ask for separate written permission that says exactly how.</p><p>We can't promise that any song will be selected.</p><p>Please send a link and not a large audio file. We'll never ask for passwords or account access.</p></div>
+</section>
+<section class="info pad two" id="spotlight" style="border-top:1.5px solid #0a0a0a">
+<div><h2>Independent Artist Spotlight</h2><p class="lead">An ongoing feature on independent artists: who they are, where they're from and the music they make.</p><p>It grows as more artists take part. Each profile has a photo the artist has approved, a short introduction and a link to their music.</p><p>The Spotlight is separate from the film. You can take part in either one.</p><a class="btn" data-spot href="mailto:intangibleinventory@gmail.com">Email for the Spotlight</a></div>
+<div><h2>What to send for the Spotlight</h2><ol><li>Artist name</li><li>City or hometown</li><li>Music genre or style</li><li>A short introduction to you and your music, 2 to 4 sentences</li><li>A clear photo of yourself that you approve for your website feature</li><li>A link to your music</li><li>Instagram or other artist links, if you'd like them included</li></ol></div>
+</section>
+</main>
+<footer class="pad">Presented by <a href="../">Intangible Inventory</a>.</footer>
+<script>
+const body=['Artist or group name:','Contact email:','City and location:','Genre or style:','Song title:','Streaming or private link:','A few lines about me and my music:','Social media or website (if any):','','I confirm that I own this music or am authorized to submit it for consideration: (type YES)'].join('\r\n');
+const href='mailto:intangibleinventory@gmail.com?subject='+encodeURIComponent('GIVE US 5 SECONDS \u2014 ARTIST SUBMISSION')+'&body='+encodeURIComponent(body);
+document.querySelectorAll('[data-mail]').forEach(a=>a.href=href);
+const spot=['Artist name:','City or hometown:','Music genre or style:','Short introduction (2 to 4 sentences):','Link to my music:','Instagram or other links (optional):','','My photo is attached, and I approve it for my website feature: (type YES)'].join('\r\n');
+document.querySelector('[data-spot]').href='mailto:intangibleinventory@gmail.com?subject='+encodeURIComponent('INDEPENDENT ARTIST SPOTLIGHT')+'&body='+encodeURIComponent(spot);
+</script>
+</body>
+</html>
