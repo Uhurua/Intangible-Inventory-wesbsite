@@ -41,9 +41,14 @@ p{margin:0 0 14px;max-width:34em}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:28px 6vw;padding-bottom:48px}
 .lead{font-size:clamp(20px,2vw,25px);line-height:1.4}
 .send{background:#0a0a0a;color:#fff;padding-top:40px;padding-bottom:44px}
-.send .mail{display:block;font-size:clamp(17px,4.6vw,58px);letter-spacing:-.02em;text-decoration:none;margin:2px 0 22px}
+.send .mail{display:block;font-size:clamp(17px,3vw,34px);letter-spacing:-.02em;text-decoration:none;margin:2px 0 22px}
 .btn{display:inline-block;background:#ffd400;color:#0a0a0a;font:600 17px/1 "IBM Plex Mono",ui-monospace,monospace;padding:19px 24px;text-decoration:none;border:0}
 .btn:hover{background:#fff}
+.send .lead{max-width:30em;margin-bottom:24px}
+.send a:focus-visible{outline-color:#fff}
+.alt{margin-top:44px;padding-top:26px;border-top:1.5px solid #4a4a4a}
+.btn.line{background:none;color:#fff;border:1.5px solid #fff;padding:15px 20px;font-size:15px}
+.btn.line:hover{background:#fff;color:#0a0a0a}
 .send small{display:block;margin-top:16px;font-size:15px;color:#cfcfcf;max-width:38em}
 ol{list-style:none;margin:0;padding:0;counter-reset:n}
 ol li{counter-increment:n;border-top:1.5px solid #0a0a0a;padding:11px 0 11px 46px;position:relative}
@@ -67,15 +72,19 @@ footer{border-top:1.5px solid #0a0a0a;padding-top:20px;padding-bottom:36px;font-
 </div>
 <section class="send pad" id="send">
 <div>
-<div class="mono">SUBMIT YOUR MUSIC</div>
+<p class="lead">Independent artists: submit one original song for consideration in the Give Us 5 Seconds project.</p>
+<a class="btn" href="https://keeporskip.netlify.app/intangible-artist-submission/" target="_blank" rel="noopener" aria-label="Submit your music (opens in a new tab)">SUBMIT YOUR MUSIC</a>
+<div class="alt">
+<div class="mono">OR SEND IT BY EMAIL</div>
 <a class="mail mono" data-mail href="mailto:intangibleinventory@gmail.com">intangibleinventory@gmail.com</a>
-<a class="btn" data-mail href="mailto:intangibleinventory@gmail.com">Start your email</a>
+<a class="btn line" data-mail href="mailto:intangibleinventory@gmail.com">Start your email</a>
 <small>The button opens your email app with everything we need already listed. If it doesn't open, write to the address above.</small>
+</div>
 </div>
 </section>
 <section class="info pad two">
-<div><h2>What to send</h2><ol><li>Artist or group name</li><li>Contact email</li><li>City and location</li><li>Genre or style</li><li>Song title. One song, please</li><li>A streaming or private listening link</li><li>A few lines about you and your music</li><li>Social media or website, if you have one</li><li>Confirmation that you own the music or are authorized to submit it</li></ol></div>
-<div><h2>Your music stays yours</h2><p>Sending a song lets us listen to it and consider it. Nothing more. It doesn't transfer ownership or give us permission to use it.</p><p>If we want to use your music, we'll contact you first and ask for separate written permission that says exactly how.</p><p>We can't promise that any song will be selected.</p><p>Please send a link and not a large audio file. We'll never ask for passwords or account access.</p></div>
+<div><h2>What to send by email</h2><ol><li>Artist or group name</li><li>Contact email</li><li>City and location</li><li>Genre or style</li><li>Song title. One song, please</li><li>A streaming or private listening link</li><li>A few lines about you and your music</li><li>Social media or website, if you have one</li><li>Confirmation that you own the music or are authorized to submit it</li></ol></div>
+<div><h2>Your music stays yours</h2><p>Sending a song lets us listen to it and consider it. Nothing more. It doesn't transfer ownership or give us permission to use it.</p><p>If we want to use your music, we'll contact you first and ask for separate written permission that says exactly how.</p><p>We can't promise that any song will be selected.</p><p>If you email us, please send a link and not a large audio file. We'll never ask for your password by email.</p></div>
 </section>
 </main>
 <footer class="pad">Presented by <a href="../">Intangible Inventory</a>.</footer>
