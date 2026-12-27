@@ -36,6 +36,7 @@
   /* floating hover preview (one shared element) */
   .float { position:fixed; left:0; top:0; width:260px; height:180px; pointer-events:none; opacity:0; transition:opacity .25s; z-index:50; font-family:Helvetica, Arial, sans-serif; font-size:12px; display:flex; align-items:flex-end; padding:8px; box-sizing:border-box; }
   .float.on { opacity:1; }
+  .float.photo { color:#fff; white-space:pre-line; line-height:1.3; }
   @media (max-width:640px) {
     .float { display:none; }
     .head, .row { grid-template-columns: 1.4fr 1fr auto; gap:12px; }
@@ -106,7 +107,7 @@
     </div>
     <div class="head"><span>Project</span><span>Industry</span><span style="text-align:right">Year</span></div>
     <div class="list">
-      <a class="row" href="5seconds/" data-ind="Music" data-year="2026" data-preview="5seconds/portrait.jpg"><span>Give Us 5 Seconds</span><span class="ind">Music</span><span class="yr">2026</span></a>
+      <a class="row" href="5seconds/" data-ind="Music" data-year="2026" data-preview="5seconds/portrait.jpg" data-caption="Uhuru Abdulsaleem-Clifton&#10;CEO of Intangible Inventory"><span>Give Us 5 Seconds</span><span class="ind">Music</span><span class="yr">2026</span></a>
     </div>
   </div>
   <div class="founded">Founded in 2020</div>
@@ -202,8 +203,9 @@
   document.querySelectorAll('.row').forEach(row => {
     row.addEventListener('mouseenter', () => {
       const name = row.querySelector('span').textContent;
-      float.textContent = row.dataset.preview ? '' : name + ' · media preview (placeholder)';
-      float.style.background = row.dataset.preview ? 'url(' + row.dataset.preview + ') 72% 50% / cover' : '';
+      float.textContent = row.dataset.preview ? (row.dataset.caption || '') : name + ' · media preview (placeholder)';
+      float.style.background = row.dataset.preview ? '#0a0a0a url(' + row.dataset.preview + ') 80% 0 / auto 136px no-repeat' : '';
+      float.classList.toggle('photo', !!row.dataset.preview);
       float.classList.add('on');
     });
     row.addEventListener('mousemove', e => {
