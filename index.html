@@ -36,7 +36,8 @@
   /* floating hover preview (one shared element) */
   .float { position:fixed; left:0; top:0; width:260px; height:180px; pointer-events:none; opacity:0; transition:opacity .25s; z-index:50; font-family:Helvetica, Arial, sans-serif; font-size:12px; display:flex; align-items:flex-end; padding:8px; box-sizing:border-box; }
   .float.on { opacity:1; }
-  .float.photo { color:#fff; white-space:pre-line; line-height:1.3; }
+  .float.photo { color:#fff; white-space:pre-line; font-size:8px; line-height:1.35; padding:10px; }
+  .float.photo b { display:block; font-size:9.5px; line-height:1.2; margin-bottom:2px; }
   @media (max-width:640px) {
     .float { display:none; }
     .head, .row { grid-template-columns: 1.4fr 1fr auto; gap:12px; }
@@ -107,7 +108,7 @@
     </div>
     <div class="head"><span>Project</span><span>Industry</span><span style="text-align:right">Year</span></div>
     <div class="list">
-      <a class="row" href="5seconds/" data-ind="Music" data-year="2026" data-preview="5seconds/portrait.jpg" data-caption="Uhuru Abdulsaleem-Clifton&#10;CEO of Intangible Inventory"><span>Give Us 5 Seconds</span><span class="ind">Music</span><span class="yr">2026</span></a>
+      <a class="row" href="5seconds/" data-ind="Music" data-year="2026" data-preview="5seconds/portrait.jpg" data-who="Uhuru&#10;Abdulsaleem-Clifton" data-role="CEO of Intangible Inventory"><span>Give Us 5 Seconds</span><span class="ind">Music</span><span class="yr">2026</span></a>
     </div>
   </div>
   <div class="founded">Founded in 2020</div>
@@ -199,13 +200,21 @@
 
   // Floating preview that follows the cursor (desktop only; hidden on small screens via CSS).
   const float = document.getElementById('float');
+  // Same dark-to-light bands as the picture on the Give Us 5 Seconds page
+  const shade = 'linear-gradient(90deg, rgba(8,8,8,.9) 20%, rgba(8,8,8,.7) 20% 40%, rgba(8,8,8,.42) 40% 60%, rgba(8,8,8,.08) 60% 80%, transparent 80%)';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.row').forEach(row => {
     row.addEventListener('mouseenter', () => {
       const name = row.querySelector('span').textContent;
-      float.textContent = row.dataset.preview ? (row.dataset.caption || '') : name + ' · media preview (placeholder)';
-      float.style.background = row.dataset.preview ? '#0a0a0a url(' + row.dataset.preview + ') 80% 0 / auto 136px no-repeat' : '';
+      float.textContent = row.dataset.preview ? '' : name + ' · media preview (placeholder)';
+      float.style.background = row.dataset.preview ? shade + ', url(' + row.dataset.preview + ') 72% 50% / cover' : '';
       float.classList.toggle('photo', !!row.dataset.preview);
+      if (row.dataset.who) {
+        const box = document.createElement('div'), who = document.createElement('b');
+        who.textContent = row.dataset.who;
+        box.append(who, row.dataset.role);
+        float.append(box);
+      }
       float.classList.add('on');
     });
     row.addEventListener('mousemove', e => {
