@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Independent Artist Submission Project | Intangible Inventory</title>
+<meta name="description" content="Give Us 5 Seconds, Music 2026. Create your artist profile and submit one original song.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="GIVE US 5 SECONDS. Independent Artist Submission Project">
+<meta property="og:description" content="Intangible Inventory. Create your artist profile. Submit one original song.">
+<link rel="icon" href="../../img/logo.png" type="image/png">
+<link rel="stylesheet" href="submit.css">
+</head>
+<body>
+<header class="pad top"><a href="../"><img src="../logo.png" alt="Intangible Inventory" width="1000" height="269"></a><span class="mono">INDEPENDENT ARTIST SUBMISSION PROJECT</span></header>
+<main>
+  <section class="pad hero">
+    <p class="mono kicker">INTANGIBLE INVENTORY</p>
+    <h1>GIVE US<br>5 SECONDS.</h1>
+    <p class="mono sub">MUSIC 2026 · INDEPENDENT ARTIST SUBMISSION PROJECT</p>
+    <div class="two">
+      <p class="lead">Create your artist profile.<br>Submit one original song.</p>
+      <div>
+        <p>Give Us 5 Seconds is an Intangible Inventory creative project exploring how independent music is discovered. Selected songs may be considered for an Intangible Inventory creative video.</p>
+        <p><b>About your account.</b> Your artist account is created on a forthcoming independent music discovery platform that Intangible Inventory is preparing to launch. Its name will be shared at launch. Your song is submitted <b>for consideration only</b>: it isn't published, streamed or played anywhere until you give separate permission and it's accepted.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="pad box" id="eligibility">
+    <h2>Before you start: who can take part</h2>
+    <ol class="rules">
+      <li>You wrote and own 100% of the song: both the recording and the composition (lyrics and music).</li>
+      <li>No uncleared samples, loops, covers, remixes or anyone else's material.</li>
+      <li>The song isn't registered with a performing rights organisation (ASCAP, BMI, SESAC, GMR, PRS or any other), or it has been legally excluded. The platform only accepts music it can play without those licences, so this matters.</li>
+      <li>Any co-writer, producer, publisher or label with a share has agreed to this submission.</li>
+      <li>Made by people. AI tools only for mixing, mastering, clean-up or stem separation; no AI-generated songs or voices.</li>
+      <li>One song, as an MP3 or WAV up to 50 MB, with square cover art (JPG or PNG up to 5 MB).</li>
+    </ol>
+    <p class="fine">Every upload is checked automatically by an audio fingerprinting service (AudD) to catch commercial recordings and samples. The song uses one of your account's five free song uploads.</p>
+  </section>
+
+  <!-- Signed out: create an account or sign in -->
+  <section class="pad box" id="authBox" hidden>
+    <div class="tabs" role="tablist"><button type="button" class="tab on" data-tab="join" role="tab" aria-selected="true">Create artist account</button><button type="button" class="tab" data-tab="in" role="tab" aria-selected="false">I already have an account</button></div>
+    <form id="joinForm" class="form" autocomplete="on">
+      <label>Artist or band name<input name="name" maxlength="120" required autocomplete="nickname"></label>
+      <label>Email<input type="email" name="email" maxlength="200" required autocomplete="email"></label>
+      <label>Password (at least 8 characters)<input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
+      <label class="check"><input type="checkbox" name="agree" required><span>I agree to the <a data-agreement href="#" target="_blank" rel="noopener">Give Us 5 Seconds artist submission agreement</a> from Intangible Inventory, and I understand my account is created on a forthcoming music discovery platform.</span></label>
+      <button class="btn" type="submit">CREATE MY ARTIST ACCOUNT</button>
+      <p class="status" role="status"></p>
+    </form>
+    <form id="inForm" class="form" hidden autocomplete="on">
+      <label>Email<input type="email" name="email" maxlength="200" required autocomplete="email"></label>
+      <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+      <button class="btn" type="submit">SIGN IN</button>
+      <p class="fine">Forgot your password? Write to <a href="mailto:intangibleinventory@gmail.com?subject=Password%20help">intangibleinventory@gmail.com</a> from the email you signed up with.</p>
+      <p class="status" role="status"></p>
+    </form>
+  </section>
+
+  <!-- Signed in: profile -->
+  <section class="pad box" id="profileBox" hidden>
+    <div class="steps mono"><span class="on">1 PROFILE</span><span>2 SONG</span><span>3 DONE</span></div>
+    <h2>Your artist profile</h2>
+    <form id="profileForm" class="form">
+      <label>Artist or band name<input name="name" maxlength="120" required></label>
+      <div class="photo"><img id="photoPreview" alt=""><label class="btn ghost">Upload photo<input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp" hidden></label><span class="fine" id="photoStatus"></span></div>
+      <label>Short bio (optional)<textarea name="bio" maxlength="600" rows="3"></textarea></label>
+      <label>Instagram (optional)<input name="instagram_handle" placeholder="@yourname or a link"></label>
+      <label>YouTube (optional)<input name="youtube_url" placeholder="https://youtube.com/..."></label>
+      <label>Spotify (optional)<input name="spotify_url" placeholder="https://open.spotify.com/artist/..."></label>
+      <label>Apple Music (optional)<input name="apple_music_url" placeholder="https://music.apple.com/..."></label>
+      <button class="btn" type="submit">SAVE AND CONTINUE</button>
+      <p class="status" role="status"></p>
+    </form>
+  </section>
+
+  <!-- Signed in: one song -->
+  <section class="pad box" id="songBox" hidden>
+    <div class="steps mono"><span>1 PROFILE</span><span class="on">2 SONG</span><span>3 DONE</span></div>
+    <h2>Your one song</h2>
+    <form id="songForm" class="form">
+      <label>Song title<input name="title" maxlength="120" required></label>
+      <label>Genre<select name="genre"><option value="">Choose a genre</option><option>Neo-soul</option><option>Alternative R&amp;B</option><option>Indie-electronic</option><option>Lo-fi jazz fusion</option><option>Afro-Caribbean</option><option>Melodic hip-hop</option><option>Hip-hop</option><option>House / dance</option><option>Pop</option><option>Indie / rock</option><option>Jazz</option><option>Latin</option><option>Other</option></select></label>
+      <label>Audio file (MP3 or WAV, up to 50 MB)<input type="file" name="file" accept=".mp3,.wav,audio/mpeg,audio/wav" required></label>
+      <label>Cover art (JPG or PNG, up to 5 MB)<input type="file" name="cover" accept="image/jpeg,image/png" required></label>
+      <label>Did you use AI tools?<select name="ai_use" required><option value="">Choose one</option><option value="none">No AI tools at all</option><option value="assisted">Only for mixing, mastering, clean-up or stem separation</option></select></label>
+      <fieldset><legend>Your rights (all required)</legend>
+        <label class="check"><input type="checkbox" name="owns_recording" required><span>I own 100% of the sound recording.</span></label>
+        <label class="check"><input type="checkbox" name="owns_composition" required><span>I wrote and own 100% of the composition (lyrics and music), or every co-writer agrees.</span></label>
+        <label class="check"><input type="checkbox" name="no_uncleared_samples" required><span>It has no uncleared samples, loops, covers or remixes.</span></label>
+        <label class="check"><input type="checkbox" name="pro_status_ok" required><span>It isn't registered with ASCAP, BMI, SESAC, GMR, PRS or another performing rights organisation, or it has been legally excluded.</span></label>
+        <label class="check"><input type="checkbox" name="others_authorized" required><span>Any producer, publisher or label with a share has agreed to this submission.</span></label>
+        <label class="check"><input type="checkbox" name="human_made" required><span>The writing, performance and vocals are by people, not AI.</span></label>
+      </fieldset>
+      <label class="check"><input type="checkbox" name="agree" required><span>I submit this song under the <a data-agreement href="#" target="_blank" rel="noopener">Give Us 5 Seconds artist submission agreement</a>: it's for consideration only, and nothing is published or played publicly without my separate permission.</span></label>
+      <button class="btn" type="submit">SUBMIT MY SONG</button>
+      <p class="status" role="status"></p>
+    </form>
+  </section>
+
+  <!-- Signed in: submitted -->
+  <section class="pad box" id="doneBox" hidden>
+    <div class="steps mono"><span>1 PROFILE</span><span>2 SONG</span><span class="on">3 DONE</span></div>
+    <h2 id="doneTitle">Your song is in.</h2>
+    <div id="doneSong" class="song"></div>
+    <dl class="status-list" id="statusList"></dl>
+    <div id="founding" class="founding" hidden></div>
+    <div id="videoAsk" class="ask" hidden>
+      <h3>You've been selected for the video</h3>
+      <p>Before your song can be used in the Intangible Inventory video, please read the <a data-video-agreement href="#" target="_blank" rel="noopener">video permission agreement</a> and confirm:</p>
+      <form id="videoForm" class="form">
+        <label class="check"><input type="checkbox" name="controls_recording" required><span>I control the sound recording, or have written permission from everyone who does.</span></label>
+        <label class="check"><input type="checkbox" name="controls_composition" required><span>I control the composition, or have written permission from every co-writer and publisher.</span></label>
+        <label class="check"><input type="checkbox" name="all_rights_holders_agree" required><span>Every rights holder agrees to the song being used in the video as described.</span></label>
+        <label class="check"><input type="checkbox" name="agrees_to_video_terms" required><span>I agree to the video permission agreement.</span></label>
+        <button class="btn" type="submit">GIVE VIDEO PERMISSION</button>
+        <p class="status" role="status"></p>
+      </form>
+    </div>
+    <div id="platformAsk" class="ask" hidden>
+      <h3>You've been accepted for the platform</h3>
+      <p>To let your song be published and played on the platform, read the <a data-platform-agreement href="#" target="_blank" rel="noopener">artist upload agreement</a> and tick each part:</p>
+      <form id="platformForm" class="form">
+        <label class="check"><input type="checkbox" name="c" value="ownership_100_master_and_composition" required><span>100% ownership of the recording and composition.</span></label>
+        <label class="check"><input type="checkbox" name="c" value="no_uncleared_content" required><span>No uncleared content.</span></label>
+        <label class="check"><input type="checkbox" name="c" value="pro_free" required><span>Not registered with a performing rights organisation (or legally excluded).</span></label>
+        <label class="check"><input type="checkbox" name="c" value="commercial_public_performance_grant" required><span>The streaming and public playback licence described in the agreement.</span></label>
+        <label class="check"><input type="checkbox" name="c" value="indemnification_and_takedown" required><span>Indemnity and takedown.</span></label>
+        <label class="check"><input type="checkbox" name="c" value="human_made_music" required><span>Human-made music.</span></label>
+        <button class="btn" type="submit">GIVE PLATFORM PERMISSION</button>
+        <p class="status" role="status"></p>
+      </form>
+    </div>
+    <p class="fine">Questions: <a href="mailto:intangibleinventory@gmail.com">intangibleinventory@gmail.com</a></p>
+    <p><button class="link" type="button" id="withdraw">Withdraw my submission</button></p>
+    <p class="status" id="withdrawStatus" role="status"></p>
+  </section>
+
+  <section class="pad box" id="loading"><p class="mono">LOADING…</p></section>
+</main>
+<footer class="pad">
+  <p class="mono">PRESENTED BY</p>
+  <p><a href="https://intangibleinventory.com/">Intangible Inventory</a>. Researched Reinvention.</p>
+  <p class="fine" id="signedIn" hidden></p>
+</footer>
+<script src="account.js"></script>
+<script src="links.js"></script>
+<script src="submit.js"></script>
+</body>
+</html>
