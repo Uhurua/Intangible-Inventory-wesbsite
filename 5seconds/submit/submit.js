@@ -62,21 +62,85 @@
   }
   const publicUrl = (bucket, path) => SUPABASE_URL + '/storage/v1/object/public/' + bucket + '/' + path;
   // First 5 seconds as a WAV clip, made in the browser (same as the artist dashboard).
+  // ---------- 5-second preview clip (made in the browser) ----------
+  // Never loads the whole song into memory. WAV files are read directly from their first seconds (16, 24 or 32-bit,
+  // or float: formats some phones can't decode). Other files are decoded from their first 3 MB, then the whole file
+  // as a last try if it's under 25 MB. Returns null when the browser can't read the file at all.
   async function makeClip(file) {
-    const buf = await file.arrayBuffer();
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const decoded = await ctx.decodeAudioData(buf.slice(0));
-    const frames = Math.floor(Math.min(5, decoded.duration) * decoded.sampleRate), channels = Math.min(2, decoded.numberOfChannels);
+    const SEC = 5;
+    if (/\.wav$/i.test(file.name || '') || /wav/i.test(file.type || '')) {
+      const c = await wavClip(file, SEC).catch(() => null);
+      if (c) return c;
+    }
+    const parts = [file.slice(0, 3 * 1024 * 1024)];
+    if (file.size <= 25 * 1024 * 1024 && file.size > 3 * 1024 * 1024) parts.push(file);
+    for (const part of parts) {
+      try { const d = await decodeAudio(await part.arrayBuffer()); if (d && d.duration > 0) return encodeClip(d, SEC); } catch (e) { /* try the next way */ }
+    }
+    return null;
+  }
+  function decodeAudio(buf) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return Promise.reject(new Error('no audio support'));
+    const ctx = new AC();
+    const done = () => { try { if (ctx.close) ctx.close(); } catch (e) { /* ignore */ } };
+    return new Promise((resolve, reject) => {   // older Safari only supports the callback form
+      const p = ctx.decodeAudioData(buf, resolve, reject);
+      if (p && p.then) p.then(resolve, reject);
+    }).then((d) => { done(); return d; }, (e) => { done(); throw e; });
+  }
+  async function wavClip(file, sec) {
+    const head = new DataView(await file.slice(0, Math.min(file.size, 1 << 20)).arrayBuffer());
+    const tag = (o) => String.fromCharCode(head.getUint8(o), head.getUint8(o + 1), head.getUint8(o + 2), head.getUint8(o + 3));
+    if (head.byteLength < 44 || tag(0) !== 'RIFF' || tag(8) !== 'WAVE') return null;
+    let o = 12, fmt = null, dataOff = -1, dataLen = 0;
+    while (o + 8 <= head.byteLength) {
+      const id = tag(o), len = head.getUint32(o + 4, true);
+      if (id === 'fmt ' && o + 24 <= head.byteLength) {
+        let f = head.getUint16(o + 8, true);
+        if (f === 0xFFFE && len >= 26 && o + 34 <= head.byteLength) f = head.getUint16(o + 32, true);   // WAVE_FORMAT_EXTENSIBLE
+        fmt = { f: f, ch: head.getUint16(o + 10, true), rate: head.getUint32(o + 12, true), bits: head.getUint16(o + 22, true) };
+      } else if (id === 'data') { dataOff = o + 8; dataLen = len; break; }
+      o += 8 + len + (len & 1);
+    }
+    if (!fmt || dataOff < 0 || !fmt.ch || !fmt.rate) return null;
+    if (!((fmt.f === 1 && [8, 16, 24, 32].indexOf(fmt.bits) >= 0) || (fmt.f === 3 && (fmt.bits === 32 || fmt.bits === 64)))) return null;
+    const bps = fmt.bits / 8, block = bps * fmt.ch;
+    const avail = Math.min(dataLen > 0 && dataLen < 0xFFFFFFFF ? dataLen : Infinity, file.size - dataOff);
+    const frames = Math.floor(Math.min(sec * fmt.rate, avail / block));
+    if (frames <= 0) return null;
+    const dv = new DataView(await file.slice(dataOff, dataOff + frames * block).arrayBuffer());
+    const chans = []; for (let c = 0; c < fmt.ch; c++) chans.push(new Float32Array(frames));
+    for (let i = 0; i < frames; i++) {
+      for (let c = 0; c < fmt.ch; c++) {
+        const p = i * block + c * bps; let s;
+        if (fmt.f === 3) s = bps === 4 ? dv.getFloat32(p, true) : dv.getFloat64(p, true);
+        else if (bps === 1) s = (dv.getUint8(p) - 128) / 128;
+        else if (bps === 2) s = dv.getInt16(p, true) / 32768;
+        else if (bps === 3) s = (dv.getUint8(p) | (dv.getUint8(p + 1) << 8) | (dv.getInt8(p + 2) << 16)) / 8388608;
+        else s = dv.getInt32(p, true) / 2147483648;
+        chans[c][i] = s;
+      }
+    }
+    return encodeClip({ sampleRate: fmt.rate, numberOfChannels: fmt.ch, duration: frames / fmt.rate, getChannelData: (c) => chans[c] }, sec);
+  }
+  // 16-bit WAV of the first `sec` seconds. Mono and stereo stay as they are; more channels are mixed down to mono.
+  function encodeClip(d, sec) {
+    if (d.numberOfChannels > 2) {
+      const n = d.numberOfChannels, len = Math.floor(Math.min(sec, d.duration) * d.sampleRate), mix = new Float32Array(len);
+      for (let c = 0; c < n; c++) { const x = d.getChannelData(c); for (let i = 0; i < len; i++) mix[i] += x[i] / Math.sqrt(n); }
+      d = { sampleRate: d.sampleRate, numberOfChannels: 1, duration: len / d.sampleRate, getChannelData: () => mix };
+    }
+    const frames = Math.floor(Math.min(sec, d.duration) * d.sampleRate), channels = Math.min(2, d.numberOfChannels);
     const out = new ArrayBuffer(44 + frames * channels * 2), v = new DataView(out);
     const w = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
     w(0, 'RIFF'); v.setUint32(4, 36 + frames * channels * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true);
-    v.setUint16(20, 1, true); v.setUint16(22, channels, true); v.setUint32(24, decoded.sampleRate, true);
-    v.setUint32(28, decoded.sampleRate * channels * 2, true); v.setUint16(32, channels * 2, true); v.setUint16(34, 16, true);
+    v.setUint16(20, 1, true); v.setUint16(22, channels, true); v.setUint32(24, d.sampleRate, true);
+    v.setUint32(28, d.sampleRate * channels * 2, true); v.setUint16(32, channels * 2, true); v.setUint16(34, 16, true);
     w(36, 'data'); v.setUint32(40, frames * channels * 2, true);
-    const ch = []; for (let c = 0; c < channels; c++) ch.push(decoded.getChannelData(c));
+    const ch = []; for (let c = 0; c < channels; c++) ch.push(d.getChannelData(c));
     let off = 44;
     for (let i = 0; i < frames; i++) for (let c = 0; c < channels; c++) { const s = Math.max(-1, Math.min(1, ch[c][i])); v.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true); off += 2; }
-    if (ctx.close) ctx.close();
     return new Blob([out], { type: 'audio/wav' });
   }
 
@@ -141,18 +205,20 @@
       const allowance = await rpc('my_upload_allowance').catch(() => null);
       if (allowance && allowance.limit != null && allowance.remaining <= 0) throw new Error('Your account has already used its ' + allowance.limit + ' free song uploads.');
       say(f, 'Preparing your 5-second clip\u2026');
+      // If this device can't read the file, the song still goes in without its 5-second clip; we make the clip
+      // from Admin, so the artist is never stuck here.
       const clip = await makeClip(file);
       const trackId = crypto.randomUUID(), ext = /\.wav$/i.test(file.name) ? 'wav' : 'mp3';
       const coverExt = cover.type === 'image/png' ? 'png' : 'jpg', base = state.artist.id + '/' + trackId + '/';
       say(f, 'Uploading your song\u2026');
       await putFile('track-uploads', base + 'full.' + ext, file, ext === 'wav' ? 'audio/wav' : 'audio/mpeg');
       await putFile('track-covers', base + 'cover.' + coverExt, cover, cover.type);
-      await putFile('track-clips', base + 'clip.wav', clip, 'audio/wav');
+      if (clip) await putFile('track-clips', base + 'clip.wav', clip, 'audio/wav');
       say(f, 'Saving your submission\u2026');
       // Unpublished from the start (hidden, no platform agreement); campaign_submit_song then holds it for review.
       await api('/rest/v1/tracks', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({
         id: trackId, artist_id: state.artist.id, title: title, status: 'draft', hidden: true,
-        clip_url: publicUrl('track-clips', base + 'clip.wav'), cover_url: publicUrl('track-covers', base + 'cover.' + coverExt),
+        clip_url: clip ? publicUrl('track-clips', base + 'clip.wav') : null, cover_url: publicUrl('track-covers', base + 'cover.' + coverExt),
         genre: f.genre.value || null, ai_use: f.ai_use.value, rights_confirmed_at: new Date().toISOString() }) });
       await api('/rest/v1/track_private', { method: 'POST', headers: { Prefer: 'return=minimal' }, body: JSON.stringify({ track_id: trackId, full_track_url: 'track-uploads/' + base + 'full.' + ext }) });
       const rights = {}; RIGHTS.forEach((k) => { rights[k] = true; }); rights.ai_use = f.ai_use.value; rights.user_agent = navigator.userAgent.slice(0, 200);
