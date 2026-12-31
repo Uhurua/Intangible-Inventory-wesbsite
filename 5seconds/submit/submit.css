@@ -64,3 +64,17 @@ legend{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;padd
 footer{border-top:1.5px solid #0a0a0a;padding-top:20px;padding-bottom:40px;font-size:15px}
 footer p{margin:0 0 6px}
 @media (max-width:720px){.two{grid-template-columns:1fr}header.top{font-size:11px}header.top img{width:120px}.tab{flex:1 1 auto}}
+
+/* "Open in Safari / Chrome" (only inside Instagram, Threads and similar apps) */
+.oib{background:#0a0a0a;color:#fff;padding:26px max(20px,4vw) 24px}
+.oib h2{font-size:clamp(28px,7vw,44px);line-height:1.02;margin-bottom:12px;outline:none}
+.oib p{margin:0 0 16px}
+.oib-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.oib .btn{padding:19px 24px;font-size:17px}
+.oib .btn:hover{background:#fff;color:#0a0a0a}
+.oib .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.oib-help{font-size:16px}
+.oib-url{user-select:all;-webkit-user-select:all;word-break:break-all;background:#fff;color:#0a0a0a;padding:12px}
+.oib-stay{background:none;border:0;padding:10px 0;color:#fff;font:inherit;font-size:16px;text-decoration:underline;cursor:pointer}
+.oib a:focus-visible,.oib button:focus-visible{outline-color:#ffd400}
+body.oib-gate #authBox,body.oib-gate #profileBox,body.oib-gate #songBox,body.oib-gate #loading,body.oib-gate #eligibility,body.oib-gate .hero{display:none}
