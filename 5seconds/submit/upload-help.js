@@ -1,8 +1,8 @@
 // Two helpers for the song upload pages.
 // 1. OpenInBrowser: links tapped inside Instagram, Threads, Facebook, TikTok and similar apps open in that app's own
 //    browser, where song uploads have been failing. The page shows one button that opens it in Safari or Chrome.
-//    A page can't leave the app by itself: the person has to tap, and the app can still refuse, so the menu
-//    instructions and a Copy link button are always there too.
+//    A page can't leave the app by itself: the person has to tap, and the app can still refuse: then the menu
+//    instructions appear. Copy link is always there.
 // 2. HeldFile: reads a chosen file as soon as it is picked and keeps that copy for the upload. Some app browsers stop
 //    letting the page read the file by the time a long form is finished.
 const OpenInBrowser = (function () {
@@ -33,28 +33,27 @@ const OpenInBrowser = (function () {
   //      person chooses to stay, btn / ghost: button classes }. Returns null in a normal browser.
   function mount(o) {
     const env = detect(); if (!env || !o.before) return null;
-    const own = env.app === 'this app', el = document.createElement('section');
+    const el = document.createElement('section');
     el.className = 'oib'; el.id = 'openInBrowser'; el.setAttribute('aria-labelledby', 'oibTitle');
-    el.innerHTML = '<h2 id="oibTitle" tabindex="-1"></h2><p data-why></p>' +
+    el.innerHTML = '<h2 id="oibTitle" tabindex="-1"></h2>' +
       '<div class="oib-row"><a data-open></a><button type="button" data-copy>Copy link</button></div>' +
-      '<p class="oib-help" data-help role="status"></p><p class="oib-url" data-url hidden></p>' +
+      '<p class="oib-help" data-help role="status" hidden></p><p class="oib-url" data-url hidden></p>' +
       '<button type="button" class="oib-stay" data-stay>Continue here instead</button>';
     const q = (s) => el.querySelector(s);
-    q('#oibTitle').textContent = 'Open this page in ' + env.browser + ' to send your song';
-    q('[data-why]').textContent = (own ? 'This app\u2019s' : env.app + '\u2019s') + ' built-in browser may not upload songs. Switch now and do everything in one go.';
+    q('#oibTitle').textContent = 'Continue in ' + env.browser;
+    const help = (t) => { q('[data-help]').textContent = t; q('[data-help]').hidden = !t; };
     const menu = 'tap the \u2022\u2022\u2022 menu and choose \u201COpen in ' + (env.android ? 'Chrome' : 'external browser') + '\u201D' + (env.android ? ' or \u201COpen in external browser\u201D.' : ' or \u201COpen in Safari\u201D.');
-    q('[data-help]').textContent = 'Button not working? ' + menu[0].toUpperCase() + menu.slice(1);
     const a = q('[data-open]'); a.className = o.btn || ''; a.textContent = 'Open in ' + env.browser;
     q('[data-copy]').className = o.ghost || '';
     const refresh = () => { a.href = outLink(o.url(), env); };
     refresh(); a.addEventListener('pointerdown', refresh);
     a.addEventListener('click', () => { refresh(); setTimeout(() => {
-      if (document.visibilityState === 'visible') q('[data-help]').textContent = 'Still here? ' + (own ? 'This app' : env.app) + ' blocked the button. ' + menu[0].toUpperCase() + menu.slice(1);
+      if (document.visibilityState === 'visible') help(menu[0].toUpperCase() + menu.slice(1));
     }, 2000); });
     q('[data-copy]').addEventListener('click', async () => {
       const u = o.url();
-      if (await copy(u)) q('[data-help]').textContent = 'Link copied. Open ' + env.browser + ' and paste it in the address bar.';
-      else { q('[data-url]').textContent = u; q('[data-url]').hidden = false; q('[data-help]').textContent = 'Press and hold this link to copy it, then paste it in ' + env.browser + ':'; }
+      if (await copy(u)) help('Link copied. Paste it in ' + env.browser + '.');
+      else { q('[data-url]').textContent = u; q('[data-url]').hidden = false; help('Press and hold to copy, then paste it in ' + env.browser + ':'); }
     });
     const gate = (on) => { if (o.gate) document.body.classList.toggle('oib-gate', on); q('[data-stay]').hidden = !on; };
     const seen = () => { try { return sessionStorage.getItem('oib_stay') === '1'; } catch (e) { return false; } };
