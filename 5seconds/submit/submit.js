@@ -191,7 +191,7 @@
   $('songForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const f = e.target, btn = f.querySelector('button[type=submit]');
-    const file = f.file.files[0], cover = f.cover.files[0], title = f.title.value.trim();
+    let file = f.file.files[0], cover = f.cover.files[0]; const title = f.title.value.trim();
     if (!title) return say(f, 'Add the song title.', true);
     if (!file || !/\.(mp3|wav)$/i.test(file.name)) return say(f, 'Choose an MP3 or WAV file.', true);
     if (file.size > MAX_BYTES) return say(f, 'That file is over 50 MB.', true);
@@ -204,6 +204,8 @@
     try {
       const allowance = await rpc('my_upload_allowance').catch(() => null);
       if (allowance && allowance.limit != null && allowance.remaining <= 0) throw new Error('Your account has already used its ' + allowance.limit + ' free song uploads.');
+      say(f, 'Reading your song\u2026');
+      file = await HeldFile.get(f.file); cover = await HeldFile.get(f.cover);   // copies made when they were chosen
       say(f, 'Preparing your 5-second clip\u2026');
       // If this device can't read the file, the song still goes in without its 5-second clip; we make the clip
       // from Admin, so the artist is never stuck here.
@@ -230,7 +232,7 @@
       state = await rpc('campaign_my_status');
       f.reset(); say(f, '');
       renderDone(res.status === 422 ? (plain(verdict.error || '') && verdict.error ? plain(verdict.error) : 'The automatic check matched a commercial recording or sample, so this song can\u2019t be accepted.') : '');
-    } catch (err) { say(f, err.message, true); }
+    } catch (err) { say(f, err.message, true); if (outside) outside.focus(); }
     finally { btn.disabled = false; }
   });
 
@@ -280,11 +282,17 @@
     catch (err) { $('withdrawStatus').textContent = plain(err.message); }
   });
 
+  // ---------- opened inside Instagram, Threads and similar ----------
+  // Shown first, before sign-up. Someone already signed in here gets the sign-in form in the other browser.
+  const outside = OpenInBrowser.mount({ before: document.querySelector('main').firstElementChild, gate: true, btn: 'btn', ghost: 'btn ghost',
+    url: () => { let known = false; try { known = !!localStorage.getItem('ii_session'); } catch (e) { /* ignore */ } return location.origin + location.pathname + (known ? '?signin=1' : ''); } });
+  ['file', 'cover'].forEach((k) => HeldFile.watch($('songForm')[k], (err) => { say($('songForm'), err.message, true); if (outside) outside.focus(); }));
+
   // ---------- start ----------
   async function start() {
     show('loading');
     const s = await Account.session().catch(() => null);
-    if (!s) { show('authBox'); tab(location.hash === '#signin' ? 'in' : 'join'); $('signedIn').hidden = true; return; }
+    if (!s) { show('authBox'); tab(location.hash === '#signin' || /[?&]signin=1/.test(location.search) ? 'in' : 'join'); $('signedIn').hidden = true; return; }
     try {
       const u = await Account.user().catch(() => null);
       if (u && u.email) { $('signedIn').hidden = false; $('signedIn').innerHTML = 'Signed in as ' + esc(u.email) + ' \u00b7 <button class="link" type="button" id="signOut">Sign out</button>'; $('signOut').onclick = async () => { await Account.logout(); }; }
